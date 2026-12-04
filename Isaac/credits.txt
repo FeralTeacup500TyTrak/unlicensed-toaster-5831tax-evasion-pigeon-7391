@@ -1,0 +1,15 @@
+Binding of I-weg
+
+Steam library artwork and the Binding of Isaac game sprites belong to their respective creators.
+https://store.steampowered.com/app/250900/The_Binding_of_Isaac_Rebirth/
+
+Collectible sprites and names were indexed using Bindings-of-Isaac-Cheat-Sheet.
+Trinket spritesheets are from https://www.tboi.com/repentance
+Card, pill, character and room icon sheets are from External Item Descriptions.
+https://github.com/wofsauge/External-Item-Descriptions
+
+Pill effects share a pill icon because colors vary between runs. Related room
+icons are used for room types that lack their own map icon. Each pill effect
+also covers its Horse Pill, and each trinket covers its golden variant.
+
+The checklist is manually maintained. Checkmarks are saved in this browser.

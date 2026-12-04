@@ -1,0 +1,98 @@
+:root {
+  color-scheme: dark;
+  --bg: #101522;
+  --panel: #1c2131;
+  --panel-light: #25283b;
+  --text: #f2edf7;
+  --muted: #aeb4c7;
+  --gold: #f0cb8d;
+  --mint: #8fd9ca;
+  --border: #635666;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 15% 0, #3a2d42, transparent 48%),
+              radial-gradient(ellipse at 90% 90%, #163a37, transparent 55%), var(--bg);
+  color: var(--text);
+  font: 15px system-ui, sans-serif;
+}
+main { max-width: 1030px; margin: auto; padding: 22px 18px 34px; }
+nav { margin-bottom: 16px; }
+a { color: var(--mint); }
+a:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+.hero {
+  min-height: clamp(166px, 26vw, 260px);
+  display: grid;
+  align-items: end;
+  padding: clamp(18px, 4vw, 38px);
+  background: linear-gradient(90deg, #121223ef, #1715297a 65%, #15162437),
+              linear-gradient(0deg, #161525b8, transparent 66%),
+              url("../hub-art/isaac-hero.jpg") center 48% / cover, #2e2337;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  box-shadow: 0 16px 35px #0005;
+  margin-bottom: 20px;
+}
+.edition { margin: 0 0 6px; color: var(--gold); font-weight: 650; }
+h1 { margin: 0; line-height: 1; letter-spacing: -.045em; font-size: clamp(30px, 6vw, 60px); }
+.run, .category { border: 1px solid var(--border); border-radius: 12px; background: var(--panel); }
+.run > summary { font-size: clamp(18px, 3vw, 24px); }
+summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  list-style: none;
+  padding: 13px 15px;
+  color: var(--gold);
+  font-weight: 700;
+}
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "▸"; color: var(--mint); flex: 0 0 12px; }
+details[open] > summary::before { content: "▾"; }
+summary .count { margin-left: auto; color: var(--muted); font-size: .79rem; white-space: nowrap; }
+.run-body { padding: 0 clamp(10px, 3vw, 18px) 18px; }
+.tools { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 20px; padding: 7px 0 12px; }
+.search { display: grid; gap: 5px; flex: 1 1 230px; color: var(--muted); }
+.search input {
+  width: 100%; color: var(--text); background: #141827; border: 1px solid var(--border);
+  border-radius: 8px; padding: 9px 10px; font: inherit;
+}
+.filter { display: inline-flex; gap: 7px; align-items: center; padding: 8px 0; }
+input[type=checkbox] { width: 17px; height: 17px; margin: 0; accent-color: var(--mint); flex: 0 0 auto; }
+#status:empty { display: none; }
+#status { color: var(--muted); margin: 0 0 10px; }
+#categories { display: grid; gap: 9px; }
+.category { background: var(--panel-light); }
+.category[hidden], .entry[hidden] { display: none; }
+.items {
+  padding: 0 10px 10px;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 202px), 1fr));
+  gap: 6px;
+}
+.entry {
+  display: grid; grid-template-columns: 35px minmax(0, 1fr) 17px; align-items: center; gap: 8px;
+  min-height: 48px; padding: 5px 8px; background: #1a1e2d;
+  border: 1px solid #444052; border-radius: 7px; cursor: pointer;
+}
+.entry:hover { border-color: var(--mint); }
+.entry:has(input:checked) { border-color: #558778; background: #243932; }
+.entry:has(input:checked) .name { color: #b4c6bf; text-decoration: line-through; }
+.entry:has(input:disabled) { cursor: default; }
+.name { overflow-wrap: anywhere; }
+.icon { width: 34px; height: 34px; display: grid; place-items: center; color: var(--gold); font-size: 19px; }
+.icon img { width: 32px; height: 32px; object-fit: contain; image-rendering: pixelated; }
+.icon .sprite {
+  display: block; background-repeat: no-repeat; image-rendering: pixelated;
+  transform: scale(var(--icon-scale, 1)); transform-origin: center;
+}
+footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 21px; }
+.icon { position: relative; }
+.icon .sprite {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(var(--icon-scale, 1));
+}
