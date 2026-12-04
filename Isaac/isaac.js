@@ -101,6 +101,14 @@ function update(showMatchingSections = false) {
       checkbox.checked = removed.has(id);
       checkbox.disabled = group.id === "character" && lastCharacter && !checkbox.checked;
       row.title = checkbox.disabled ? "At least one character must remain playable." : "";
+      if (group.id === "shopupgrade") {
+        const adjacentTier = entry.id + (checkbox.checked ? -1 : 1);
+        const adjacentChecked = removed.has(`shopupgrade:${adjacentTier}`);
+        checkbox.disabled = checkbox.checked
+          ? adjacentChecked
+          : entry.id < 4 && !adjacentChecked;
+        row.title = checkbox.disabled ? "Shop upgrades are removed from tier 4 down to tier 1." : "";
+      }
       row.hidden = (removedOnly.checked && !checkbox.checked)
         || Boolean(query && !entry.name.toLowerCase().includes(query) && !group.name.toLowerCase().includes(query));
       shown += Number(!row.hidden);
@@ -118,4 +126,4 @@ function update(showMatchingSections = false) {
 
 search.addEventListener("input", () => update(true));
 removedOnly.addEventListener("change", () => update(true));
-update();
+update();
